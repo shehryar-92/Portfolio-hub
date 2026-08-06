@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morse Code Translator</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wire" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">· –</span>
+      <h1>Morse Translator</h1>
+    </div>
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+      <span class="theme-toggle-track">
+        <span class="theme-toggle-thumb"></span>
+      </span>
+    </button>
+  </header>
+
+  <main class="panels">
+    <section class="panel" aria-labelledby="textLabel">
+      <div class="panel-head">
+        <label id="textLabel" for="textInput">Text</label>
+        <div class="panel-actions">
+          <button class="icon-btn" data-copy="textInput" title="Copy text">Copy</button>
+        </div>
+      </div>
+      <textarea id="textInput" placeholder="Type a message…" spellcheck="false"></textarea>
+    </section>
+
+    <div class="divider" aria-hidden="true">
+      <span>⇄</span>
+    </div>
+
+    <section class="panel" aria-labelledby="morseLabel">
+      <div class="panel-head">
+        <label id="morseLabel" for="morseInput">Morse code</label>
+        <div class="panel-actions">
+          <button class="icon-btn" data-copy="morseInput" title="Copy morse">Copy</button>
+        </div>
+      </div>
+      <textarea id="morseInput" placeholder="Or tap in dots and dashes…" spellcheck="false"></textarea>
+    </section>
+  </main>
+
+  <div class="toolbar">
+    <button id="clearBtn" class="clear-btn">Clear both</button>
+  </div>
+
+  <footer class="reference">
+    <button id="referenceToggle" class="reference-toggle" aria-expanded="false" aria-controls="referenceBody">
+      <span>Morse alphabet reference</span>
+      <span class="chevron">▾</span>
+    </button>
+    <div id="referenceBody" class="reference-body" hidden></div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
+
