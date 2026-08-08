@@ -1,16 +1,13 @@
-name: Scan & Publish Portfolio
+name: Scan & Enable Pages
 
 on:
   schedule:
-    # 11:50 PM PKT (UTC+5) = 18:50 UTC, same slot as your joke bot
+    # 11:50 PM PKT (UTC+5) = 18:50 UTC
     - cron: '50 18 * * *'
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 jobs:
-  scan-and-deploy:
+  scan-and-enable:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout hub repo
@@ -21,20 +18,7 @@ jobs:
         with:
           python-version: '3.x'
 
-      - name: Configure git identity (needed for clone step inside the script)
-        run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-
-      - name: Run scanner
+      - name: Run scanner (enables Pages on qualifying repos)
         env:
           SCAN_TOKEN: ${{ secrets.SCAN_TOKEN }}
         run: python scan_and_deploy.py
-
-      - name: Commit and push if anything changed
-        run: |
-          git add -A
-          git diff --cached --quiet && echo "No changes to publish" && exit 0
-          git commit -m "Auto-publish: portfolio scan $(date -u +'%Y-%m-%d')"
-          git pull --rebase
-          git push
